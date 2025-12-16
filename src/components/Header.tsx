@@ -5,6 +5,7 @@ import logo from "@/assets/logo.png";
 const navItems = [
   { label: "Início", href: "#inicio" },
   { label: "Sobre", href: "#sobre" },
+  { label: "Estrutura", href: "#estrutura" },
   { label: "Produtos", href: "#produtos" },
   { label: "Segmentos", href: "#segmentos" },
   { label: "Contato", href: "#contato" },
