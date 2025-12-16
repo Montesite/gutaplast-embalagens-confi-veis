@@ -38,8 +38,8 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background shadow-md">
-      <div className="container-custom px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center justify-between h-16 sm:h-18 md:h-20">
+      <div className="container-custom px-3 xs:px-4 sm:px-6 lg:px-8">
+        <nav className="flex items-center justify-between h-14 xs:h-16 sm:h-18 md:h-20">
           {/* Logo */}
           <a
             href="#inicio"
@@ -47,10 +47,10 @@ const Header = () => {
               e.preventDefault();
               handleNavClick("#inicio");
             }}
-            className="flex items-center gap-2 sm:gap-3"
+            className="flex items-center gap-1.5 xs:gap-2 sm:gap-3"
           >
-            <img src={logo} alt="GUTAPLAST Logo" className="h-10 sm:h-11 md:h-12 w-auto" />
-            <span className="font-heading font-bold text-sm sm:text-base md:text-lg text-primary hidden xs:block">
+            <img src={logo} alt="GUTAPLAST Logo" className="h-8 xs:h-10 sm:h-11 md:h-12 w-auto" />
+            <span className="font-heading font-bold text-xs xs:text-sm sm:text-base md:text-lg text-primary hidden xs:block">
               GUTAPLAST
             </span>
           </a>
