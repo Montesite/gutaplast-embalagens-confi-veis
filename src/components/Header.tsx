@@ -12,15 +12,17 @@ const navItems = [
 ];
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Close mobile menu on resize
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMobileMenuOpen(false);
+      }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const handleNavClick = (href: string) => {
@@ -35,11 +37,9 @@ const Header = () => {
   };
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 bg-background shadow-md"
-    >
-      <div className="container-custom">
-        <nav className="flex items-center justify-between h-20">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background shadow-md">
+      <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <nav className="flex items-center justify-between h-16 sm:h-18 md:h-20">
           {/* Logo */}
           <a
             href="#inicio"
@@ -47,18 +47,16 @@ const Header = () => {
               e.preventDefault();
               handleNavClick("#inicio");
             }}
-            className="flex items-center gap-3"
+            className="flex items-center gap-2 sm:gap-3"
           >
-            <img src={logo} alt="GUTAPLAST Logo" className="h-12 w-auto" />
-            <span
-              className="font-heading font-bold text-lg hidden sm:block text-primary"
-            >
+            <img src={logo} alt="GUTAPLAST Logo" className="h-10 sm:h-11 md:h-12 w-auto" />
+            <span className="font-heading font-bold text-sm sm:text-base md:text-lg text-primary hidden xs:block">
               GUTAPLAST
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-4 xl:gap-8">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a
@@ -67,7 +65,7 @@ const Header = () => {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className="font-medium text-foreground transition-colors duration-200 hover:text-primary"
+                  className="font-medium text-sm xl:text-base text-foreground transition-colors duration-200 hover:text-primary"
                 >
                   {item.label}
                 </a>
@@ -80,7 +78,7 @@ const Header = () => {
             href="https://wa.me/5511999999999"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-primary text-primary-foreground hover:bg-primary-dark transition-all duration-200"
+            className="hidden md:inline-flex items-center gap-2 px-4 lg:px-5 py-2 lg:py-2.5 rounded-lg font-semibold text-sm lg:text-base bg-primary text-primary-foreground hover:bg-primary-dark transition-all duration-200"
           >
             Solicitar orçamento
           </a>
@@ -88,7 +86,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-foreground"
+            className="lg:hidden p-2 text-foreground"
             aria-label="Menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -97,8 +95,8 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-background border-t border-border animate-fade-in">
-            <ul className="py-4 space-y-2">
+          <div className="lg:hidden bg-background border-t border-border animate-fade-in">
+            <ul className="py-3 sm:py-4 space-y-1 sm:space-y-2">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <a
@@ -107,7 +105,7 @@ const Header = () => {
                       e.preventDefault();
                       handleNavClick(item.href);
                     }}
-                    className="block px-4 py-3 font-medium text-foreground hover:bg-secondary hover:text-primary transition-colors"
+                    className="block px-4 py-2.5 sm:py-3 font-medium text-foreground hover:bg-secondary hover:text-primary transition-colors text-sm sm:text-base"
                   >
                     {item.label}
                   </a>
@@ -118,7 +116,7 @@ const Header = () => {
                   href="https://wa.me/5511999999999"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full text-center bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors"
+                  className="block w-full text-center bg-primary text-primary-foreground py-2.5 sm:py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors text-sm sm:text-base"
                 >
                   Solicitar orçamento
                 </a>
