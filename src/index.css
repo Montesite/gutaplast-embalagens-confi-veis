@@ -147,6 +147,45 @@
   .btn-outline-light {
     @apply bg-transparent border-2 border-primary-foreground/60 text-primary-foreground hover:bg-primary-foreground hover:text-primary transition-all duration-200;
   }
+
+  /* Glassmorphism */
+  .glass {
+    @apply bg-background/70 backdrop-blur-xl border border-border/30 shadow-xl;
+  }
+
+  .glass-dark {
+    @apply bg-foreground/20 backdrop-blur-xl border border-background/10 shadow-xl;
+  }
+
+  .glass-card {
+    @apply bg-background/60 backdrop-blur-lg border border-border/30 shadow-lg rounded-2xl;
+  }
+
+  .glass-card-dark {
+    @apply bg-foreground/30 backdrop-blur-lg border border-background/20 shadow-lg rounded-2xl;
+  }
+
+  /* Floating animation */
+  .float-subtle {
+    animation: floatSubtle 6s ease-in-out infinite;
+  }
+
+  @keyframes floatSubtle {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Glow effect */
+  .glass-glow {
+    box-shadow: 
+      0 0 30px hsl(199 89% 48% / 0.2),
+      0 8px 32px hsl(199 89% 48% / 0.15),
+      inset 0 0 20px hsl(0 0% 100% / 0.1);
+  }
 }
 
 @layer utilities {
@@ -160,5 +199,9 @@
 
   .animation-delay-600 {
     animation-delay: 600ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
   }
 }

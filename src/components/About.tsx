@@ -44,9 +44,9 @@ const About = () => {
 
         {/* Mission & Vision */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-10 sm:mb-12 md:mb-16">
-          <div className="bg-secondary rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 card-hover">
+          <div className="glass-card bg-secondary/80 backdrop-blur-sm p-5 sm:p-6 md:p-8 card-hover glass-glow">
             <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
                 <Target className="w-6 h-6 sm:w-7 sm:h-7 text-primary-foreground" />
               </div>
               <h3 className="text-xl sm:text-2xl font-heading font-bold text-foreground">Missão</h3>
@@ -56,9 +56,9 @@ const About = () => {
             </p>
           </div>
 
-          <div className="bg-secondary rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 card-hover">
+          <div className="glass-card bg-secondary/80 backdrop-blur-sm p-5 sm:p-6 md:p-8 card-hover glass-glow">
             <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
                 <Eye className="w-6 h-6 sm:w-7 sm:h-7 text-primary-foreground" />
               </div>
               <h3 className="text-xl sm:text-2xl font-heading font-bold text-foreground">Visão</h3>
@@ -81,9 +81,9 @@ const About = () => {
           {values.map((value, index) => (
             <div
               key={index}
-              className="bg-card border border-border rounded-lg sm:rounded-xl p-4 sm:p-5 md:p-6 text-center card-hover"
+              className="glass-card bg-card/80 backdrop-blur-sm border border-border/50 p-4 sm:p-5 md:p-6 text-center card-hover hover:glass-glow transition-all duration-300"
             >
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 backdrop-blur-sm rounded-lg flex items-center justify-center mx-auto mb-3 sm:mb-4">
                 <value.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
               </div>
               <h4 className="font-heading font-semibold text-foreground mb-2 text-sm sm:text-base">{value.title}</h4>

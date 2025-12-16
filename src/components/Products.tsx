@@ -45,7 +45,7 @@ const Products = () => {
           {products.map((product, index) => (
             <article
               key={index}
-              className="bg-card rounded-xl sm:rounded-2xl overflow-hidden shadow-lg card-hover group"
+              className="glass-card bg-card/90 backdrop-blur-sm overflow-hidden shadow-lg card-hover group glass-glow"
             >
               <div className="aspect-[4/3] overflow-hidden">
                 <img
@@ -66,7 +66,7 @@ const Products = () => {
                   {product.features.map((feature, i) => (
                     <li
                       key={i}
-                      className="px-2 sm:px-3 py-1 bg-secondary text-secondary-foreground text-xs sm:text-sm rounded-full font-medium"
+                      className="px-2 sm:px-3 py-1 bg-primary/10 backdrop-blur-sm text-primary text-xs sm:text-sm rounded-full font-medium border border-primary/20"
                     >
                       {feature}
                     </li>
