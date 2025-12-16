@@ -35,11 +35,7 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-lg"
-          : "bg-transparent"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-background shadow-md"
     >
       <div className="container-custom">
         <nav className="flex items-center justify-between h-20">
@@ -54,9 +50,7 @@ const Header = () => {
           >
             <img src={logo} alt="GUTAPLAST Logo" className="h-12 w-auto" />
             <span
-              className={`font-heading font-bold text-lg hidden sm:block transition-colors duration-300 ${
-                isScrolled ? "text-primary" : "text-primary-foreground"
-              }`}
+              className="font-heading font-bold text-lg hidden sm:block text-primary"
             >
               GUTAPLAST
             </span>
@@ -72,9 +66,7 @@ const Header = () => {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className={`font-medium transition-colors duration-200 hover:text-primary ${
-                    isScrolled ? "text-foreground" : "text-primary-foreground"
-                  }`}
+                  className="font-medium text-foreground transition-colors duration-200 hover:text-primary"
                 >
                   {item.label}
                 </a>
@@ -87,11 +79,7 @@ const Header = () => {
             href="https://wa.me/5511999999999"
             target="_blank"
             rel="noopener noreferrer"
-            className={`hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold transition-all duration-200 ${
-              isScrolled
-                ? "bg-primary text-primary-foreground hover:bg-primary-dark"
-                : "bg-primary-foreground text-primary hover:bg-primary-foreground/90"
-            }`}
+            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-primary text-primary-foreground hover:bg-primary-dark transition-all duration-200"
           >
             Solicitar orçamento
           </a>
@@ -99,9 +87,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 transition-colors ${
-              isScrolled ? "text-foreground" : "text-primary-foreground"
-            }`}
+            className="md:hidden p-2 text-foreground"
             aria-label="Menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
